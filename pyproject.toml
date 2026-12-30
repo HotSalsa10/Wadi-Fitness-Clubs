@@ -1,0 +1,18 @@
+[project]
+name = "wadi-fitness"
+version = "0.1.0"
+description = "Predicting gym membership non-renewal (SDAIA AE-201 capstone)"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scipy>=1.14",
+    "scikit-learn>=1.6",
+    "lightgbm>=4.5",
+    "matplotlib>=3.9",
+    "jupyterlab>=4.4",
+    "statsmodels>=0.14",
+]
+
+[tool.uv]
+package = false
