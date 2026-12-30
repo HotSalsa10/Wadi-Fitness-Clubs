@@ -33,7 +33,7 @@ Validation rows, November 2025 to February 2026.
 | Call nobody | 0.224, the base rate | SAR 0 |
 | Call the 20% with the fewest visits in the last 30 days | 0.392 | SAR 26,475 |
 
-Saying that everybody renews is right 75% of the time on these rows, but it finds nobody who left.
+If a model says everybody renews it is right 75% of the time on these rows, but it finds nobody who left.
 
 I also tried calling the newest members first, because I thought old members are more loyal. It saved SAR 14,625, so visits is the better rule.
 
@@ -75,7 +75,7 @@ Logistic regression was the best and the most stable, so I used it.
 |---|---|---|---|---|
 | 0.17 | 46.4% | 0.422 | 0.780 | SAR 49,250 |
 | 0.25 | 31.3% | 0.495 | 0.618 | SAR 42,775 |
-| **0.35** | **19.6%** | **0.573** | **0.447** | **SAR 33,075** |
+| 0.35 | 19.6% | 0.573 | 0.447 | SAR 33,075 |
 | 0.45 | 11.2% | 0.669 | 0.299 | SAR 23,425 |
 
 I chose 0.35. A lower threshold saves more, but the team cannot make that many calls.
@@ -110,13 +110,13 @@ Paired bootstrap, 500 samples of the same validation rows. The minimum effect is
 
 | Comparison | Difference in saving | 95% interval | Verdict |
 |---|---|---|---|
-| Logistic regression and the visits rule | +7,650 | 4,650 to 11,186 | Better than the rule, but undecided against the minimum |
-| Gradient boosting and logistic regression | -2,550 | -4,729 to -450 | Keep logistic regression |
+| Logistic regression minus visits rule | +7,650 | 4,650 to 11,186 | Better than the rule, but undecided against the minimum |
+| Gradient boosting minus logistic regression | -2,550 | -4,729 to -450 | Keep logistic regression |
 
 ## 9. Who is harmed, and limits
 
 - **A missed case harms:** the gym, because it loses a chance to keep the member, and the member, who does not get the offer.
-- **A false alarm harms:** the gym pays SAR 25 for nothing and the member may be annoyed. The scores should not be used to refuse a renewal or raise a price.
+- **A false alarm harms:** the gym pays SAR 25 for nothing and the member may be annoyed. I think the gym should not refuse a renewal or raise a price because of the score.
 - **This validation does not show:** that the calls really work. The 1 in 4 success rate was given and I did not measure it. The data is synthetic.
 - The 0.35 threshold called 23.5% of the members in the test months, more than the team can do, because more people left. In real use the gym should start from the top of the list and stop at 20%.
 - The 20% limit was applied on the whole period and not on each month. The bootstrap treats rows of the same member as separate, so the real interval may be wider.
